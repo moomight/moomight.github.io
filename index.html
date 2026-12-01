@@ -470,6 +470,37 @@
       display: block;
     }
 
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    .section-more {
+      font-size: 0.86rem;
+      color: var(--accent);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .section-more:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     /* Footer */
     footer {
       max-width: 790px;
@@ -570,6 +601,53 @@
             <span>Joined the <strong>System Group at Microsoft Research Asia (MSRA)</strong> in Shanghai as a Research Intern.</span>
           </li>
         </ul>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Selected Publications</h2>
+          <button type="button" class="section-more" data-goto-tab="publications">View all →</button>
+        </div>
+        <div class="pub-list">
+          <article class="pub-card">
+            <img class="pub-thumb" src="assets/img/publication_preview/ccl-cgi.png" alt="CCL-CGI" loading="lazy" />
+            <div>
+              <span class="pub-venue">Nature Communications · Accepted in principle</span>
+              <h3 class="pub-title">Leveraging Cellular Heterogeneity with Contextualized Contrastive Learning for Cancer Gene Identification by Single-cell Sequencing</h3>
+              <p class="pub-authors"><strong>Ying Chang</strong><sup>†</sup>, Xiaorui Su<sup>†</sup>, Yue Yang, Guodong Li, Ziwen Cui, Dongxu Li, Hengchuang Yin, Pengwei Hu, Lun Hu<sup>*</sup></p>
+              <div class="pub-actions">
+                <a class="pub-btn" href="https://github.com/moomight/CCL-CGI" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <img class="pub-thumb" src="assets/img/publication_preview/traceprism.jpg" alt="TracePrism" loading="lazy" />
+            <div>
+              <span class="pub-venue">arXiv 2026</span>
+              <h3 class="pub-title">TracePrism: Macro-to-Micro Bottleneck Localization for Long-Trace Agent Optimization</h3>
+              <p class="pub-authors"><strong>Ying Chang</strong>, Jiahang Xu, Xuan Feng, Chenyuan Yang, Peng Cheng, Yuqing Yang</p>
+              <p class="pub-extra">Work done during internship at Microsoft Research</p>
+              <div class="pub-actions">
+                <a class="pub-btn" href="https://arxiv.org/abs/2607.07702" target="_blank" rel="noopener">arXiv</a>
+                <a class="pub-btn" href="https://github.com/moomight/STRACE" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <img class="pub-thumb" src="assets/img/publication_preview/shaper.png" alt="SHAPER" loading="lazy" />
+            <div>
+              <span class="pub-venue">arXiv 2026</span>
+              <h3 class="pub-title">Self-evolving embodied agents via skill-harness evolution</h3>
+              <p class="pub-authors">Peidong Wang<sup>†</sup>, Zhiming Ma<sup>†</sup>, <strong>Ying Chang</strong><sup>†</sup>, Xufang Luo<sup>*</sup>, Xiaocui Yang, Shi Feng<sup>*</sup>, Yuqing Yang, Dongsheng Li</p>
+              <p class="pub-extra">Work done during internship at Microsoft Research</p>
+              <div class="pub-actions">
+                <a class="pub-btn" href="https://arxiv.org/abs/2608.11350" target="_blank" rel="noopener">arXiv</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section>
@@ -706,6 +784,12 @@
     tabs.forEach(function (t) {
       t.addEventListener('click', function () {
         setTab(t.dataset.tab, true);
+      });
+    });
+
+    document.querySelectorAll('[data-goto-tab]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        setTab(el.dataset.gotoTab, true);
       });
     });
 
