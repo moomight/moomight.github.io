@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ying Chang</title>
+  <meta name="description" content="Ying Chang — PhD student at UCAS researching Agentic AI, Recursive Self-Improvement, and AI for Science." />
+  <meta name="author" content="Ying Chang" />
+  <meta property="og:title" content="Ying Chang" />
+  <meta property="og:description" content="PhD student at UCAS researching Agentic AI, Recursive Self-Improvement, and AI for Science." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || (!saved && prefersDark) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-nav: rgba(255, 255, 255, 0.85);
+      --bg-soft: #f6f8fa;
+      --ink: #111827;
+      --muted: #525866;
+      --line: #e5e7eb;
+      --line-soft: #f1f3f5;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-soft: rgba(13, 148, 136, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #141517;
+      --bg-nav: rgba(20, 21, 23, 0.85);
+      --bg-soft: #1d1f23;
+      --ink: #ededef;
+      --muted: #9ca3af;
+      --line: #2a2d33;
+      --line-soft: #22252a;
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Top accent bar */
+    .top-bar {
+      height: 4px;
+      width: 100%;
+      background-color: var(--accent);
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      max-width: 790px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-spacer {
+      width: 36px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-tab {
+      position: relative;
+      display: block;
+      padding: 13px 4px;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-tab.active {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .nav-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--accent);
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background-color: var(--line-soft);
+      color: var(--ink);
+    }
+
+    .theme-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Main container */
+    main {
+      max-width: 790px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Hero header */
+    .hero {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 2.25rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .social-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .social-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 34px;
+    }
+
+    section h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .bio p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* News list */
+    .news-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 14px;
+      align-items: baseline;
+      font-size: 0.94rem;
+    }
+
+    .news-date {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Experience & Awards */
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-title {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .exp-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .clean-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      color: var(--ink);
+      font-size: 0.94rem;
+    }
+
+    .clean-list li {
+      margin-bottom: 6px;
+    }
+
+    .clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Publications */
+    .pub-header {
+      margin-bottom: 24px;
+    }
+
+    .pub-header h1 {
+      margin: 0 0 4px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+    }
+
+    .pub-note {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .pub-card {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line-soft);
+      align-items: start;
+    }
+
+    .pub-card:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .pub-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background-color: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .pub-venue {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      margin-bottom: 6px;
+    }
+
+    .pub-title {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .pub-authors {
+      margin: 0 0 4px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .pub-authors strong {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 2px;
+    }
+
+    .pub-extra {
+      margin: 4px 0 8px;
+      font-size: 0.84rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background-color: var(--bg);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pub-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .pub-abstract {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 2px solid var(--accent);
+      background-color: var(--bg-soft);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .pub-abstract.open {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 790px;
+      margin: 0 auto;
+      padding: 20px 20px 36px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-spacer {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      .pub-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .pub-thumb {
+        max-width: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <nav class="navbar" aria-label="Main">
+    <div class="nav-inner">
+      <span class="nav-spacer" aria-hidden="true"></span>
+      <ul class="nav-tabs">
+        <li><button type="button" class="nav-tab active" data-tab="about">About</button></li>
+        <li><button type="button" class="nav-tab" data-tab="publications">Publications</button></li>
+      </ul>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme"></button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ABOUT VIEW -->
+    <div id="view-about" class="view active">
+      <header class="hero">
+        <h1>Ying Chang</h1>
+        <p class="hero-sub">Ph.D. Student in Computer Application Technology · University of Chinese Academy of Sciences (UCAS)</p>
+        <div class="social-links">
+          <a class="social-link" href="mailto:changying23@mails.ucas.ac.cn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email
+          </a>
+          <a class="social-link" href="https://scholar.google.com/citations?user=XiAL7pUAAAAJ&hl=en" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Google Scholar
+          </a>
+          <a class="social-link" href="https://github.com/moomight" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            GitHub
+          </a>
+        </div>
+      </header>
+
+      <section class="bio">
+        <p>
+          I am a PhD student in Computer Application Technology at the <strong>University of Chinese Academy of Sciences (UCAS)</strong> and was previously a Research Intern in the <strong>System Group at Microsoft Research Asia</strong>. My research focuses on <strong>Agentic AI</strong>, <strong>Recursive Self-Improvement (RSI / agent optimization)</strong>, and <strong>AI for Science (AI4S)</strong> (especially in medicine and bioinformatics).
+        </p>
+        <p>
+          I speak Mandarin (native), English, and some Japanese (JLPT N2). Outside of research, I love music—especially classical music and J-pop—and often spend my free time playing the piano and singing.
+        </p>
+      </section>
+
+      <section>
+        <h2>News</h2>
+        <ul class="news-list">
+          <li class="news-item">
+            <span class="news-date">Nov 2026</span>
+            <span>Our paper <strong>CCL-CGI</strong> (<em>Leveraging Cellular Heterogeneity with Contextualized Contrastive Learning for Cancer Gene Identification by Single-cell Sequencing</em>) has been accepted in principle by <em>Nature Communications</em>!</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">Oct 2026</span>
+            <span>New preprints on Agentic AI &amp; Recursive Self-Improvement are available on arXiv: <a href="https://arxiv.org/abs/2607.07702" target="_blank" rel="noopener">TracePrism</a>, <a href="https://arxiv.org/abs/2608.11350" target="_blank" rel="noopener">SHAPER</a>, and <a href="https://arxiv.org/abs/2610.20474" target="_blank" rel="noopener">AdaRSI</a>.</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">Dec 2025</span>
+            <span>Our paper <em>Improving Cancer Gene Identification via Mixture-of-Experts-Based Graph Representation Learning</em> was published at <strong>IEEE BIBM 2025</strong> (<a href="https://ieeexplore.ieee.org/abstract/document/11356909/" target="_blank" rel="noopener">Paper</a>).</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">Sep 2025</span>
+            <span>Joined the <strong>System Group at Microsoft Research Asia (MSRA)</strong> in Shanghai as a Research Intern.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Internship</h2>
+        <div class="exp-header">
+          <span class="exp-title">Microsoft Research Asia (MSRA)</span>
+          <span class="exp-meta">Research Intern, System Group (Shanghai) · Sep 2025 – Aug 2026</span>
+        </div>
+        <ul class="clean-list">
+          <li>Focused on <strong>LLM Agent Optimization</strong>, including macro-to-micro bottleneck localization for long-horizon agents (<a href="https://arxiv.org/abs/2607.07702" target="_blank" rel="noopener">TracePrism</a>), hosted-agent optimization, and automated plugin generation for coding agents.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Honors &amp; Awards</h2>
+        <ul class="clean-list">
+          <li><strong>ICPC</strong>: Bronze Medal — 2021 Shaanxi National Invitational, 2020 Asia Yinchuan Regional; Honorable Mention — 2020 Asia Macau Regional (30th place), 2019 Asia-East Continent Final</li>
+          <li><strong>CCPC</strong>: Bronze Medal — 2020 WFinal; Honorable Mention — 2020 Mianyang</li>
+          <li><strong>Blue Bridge Cup</strong>: Third Prize — 3rd National Software Engineering Design Contest Finals <em>(2020)</em></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- PUBLICATIONS VIEW -->
+    <div id="view-publications" class="view">
+      <div class="pub-header">
+        <h1>Publications</h1>
+        <p class="pub-note">* corresponding author, † equal contribution</p>
+      </div>
+
+      <div class="pub-list">
+        <article class="pub-card">
+          <img class="pub-thumb" src="assets/img/publication_preview/ccl-cgi.png" alt="CCL-CGI" loading="lazy" />
+          <div>
+            <span class="pub-venue">Nature Communications · Accepted in principle</span>
+            <h3 class="pub-title">Leveraging Cellular Heterogeneity with Contextualized Contrastive Learning for Cancer Gene Identification by Single-cell Sequencing</h3>
+            <p class="pub-authors"><strong>Ying Chang</strong><sup>†</sup>, Xiaorui Su<sup>†</sup>, Yue Yang, Guodong Li, Ziwen Cui, Dongxu Li, Hengchuang Yin, Pengwei Hu, Lun Hu<sup>*</sup></p>
+            <div class="pub-actions">
+              <button type="button" class="pub-btn abstract-toggle">Abstract</button>
+              <a class="pub-btn" href="https://github.com/moomight/CCL-CGI" target="_blank" rel="noopener">Code</a>
+            </div>
+            <div class="pub-abstract">
+              Proposed CCL-CGI, a Transformer-based graph representation learning model that combines context-aware contrastive learning, cell-type-specific single-cell RNA sequencing features, and protein-protein interaction networks for cancer gene identification. Used attention to model relationships between cell types and genes, supporting more accurate prediction and more comprehensive, personalized cancer gene analysis.
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-card">
+          <img class="pub-thumb" src="assets/img/publication_preview/traceprism.jpg" alt="TracePrism" loading="lazy" />
+          <div>
+            <span class="pub-venue">arXiv 2026</span>
+            <h3 class="pub-title">TracePrism: Macro-to-Micro Bottleneck Localization for Long-Trace Agent Optimization</h3>
+            <p class="pub-authors"><strong>Ying Chang</strong>, Jiahang Xu, Xuan Feng, Chenyuan Yang, Peng Cheng, Yuqing Yang</p>
+            <p class="pub-extra">Work done during internship at Microsoft Research</p>
+            <div class="pub-actions">
+              <button type="button" class="pub-btn abstract-toggle">Abstract</button>
+              <a class="pub-btn" href="https://arxiv.org/abs/2607.07702" target="_blank" rel="noopener">arXiv</a>
+              <a class="pub-btn" href="https://github.com/moomight/STRACE" target="_blank" rel="noopener">Code</a>
+            </div>
+            <div class="pub-abstract">
+              Developed a macro-to-micro bottleneck localization framework combining budget-aware failure pattern discovery, dependency-guided trace slicing, and component-level attribution to guide targeted agent updates.
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-card">
+          <img class="pub-thumb" src="assets/img/publication_preview/cgi-moe.png" alt="CGI-MoE" loading="lazy" />
+          <div>
+            <span class="pub-venue">IEEE BIBM 2025 · Regular Paper</span>
+            <h3 class="pub-title">Improving Cancer Gene Identification via Mixture-of-Experts-Based Graph Representation Learning</h3>
+            <p class="pub-authors"><strong>Ying Chang</strong>, Yue Yang, Dongxu Li, Ziwen Cui, Hengchuang Yin, Pengwei Hu, Lun Hu</p>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://ieeexplore.ieee.org/abstract/document/11356909/" target="_blank" rel="noopener">Paper</a>
+              <a class="pub-btn" href="https://github.com/moomight/CGI-MoE" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-card">
+          <img class="pub-thumb" src="assets/img/publication_preview/shaper.png" alt="SHAPER" loading="lazy" />
+          <div>
+            <span class="pub-venue">arXiv 2026</span>
+            <h3 class="pub-title">Self-evolving embodied agents via skill-harness evolution</h3>
+            <p class="pub-authors">Peidong Wang<sup>†</sup>, Zhiming Ma<sup>†</sup>, <strong>Ying Chang</strong><sup>†</sup>, Xufang Luo<sup>*</sup>, Xiaocui Yang, Shi Feng<sup>*</sup>, Yuqing Yang, Dongsheng Li</p>
+            <p class="pub-extra">Work done during internship at Microsoft Research</p>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://arxiv.org/abs/2608.11350" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-card">
+          <img class="pub-thumb" src="assets/img/publication_preview/adarsi.png" alt="AdaRSI" loading="lazy" />
+          <div>
+            <span class="pub-venue">arXiv 2026</span>
+            <h3 class="pub-title">AdaRSI: On-Demand Recursive Self-Improvement for Embodied Agents</h3>
+            <p class="pub-authors">Peidong Wang, <strong>Ying Chang</strong>, Zhiming Ma, Xiaocui Yang, Shi Feng, Daqi Liu, Yuzhe Yang, Xu Cao, Chuang Wang, Jian Su, Daling Wang</p>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://arxiv.org/abs/2610.20474" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 Ying Chang</span>
+    <span>Beijing, China</span>
+  </footer>
+
+  <script>
+    // Tab switching
+    var tabs = document.querySelectorAll('.nav-tab');
+    var views = {
+      about: document.getElementById('view-about'),
+      publications: document.getElementById('view-publications')
+    };
+
+    function setTab(name, updateHash) {
+      var target = views[name] ? name : 'about';
+      tabs.forEach(function (t) {
+        t.classList.toggle('active', t.dataset.tab === target);
+      });
+      Object.keys(views).forEach(function (k) {
+        views[k].classList.toggle('active', k === target);
+      });
+      if (updateHash) {
+        history.replaceState(null, '', target === 'about' ? '/' : '/#' + target);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        setTab(t.dataset.tab, true);
+      });
+    });
+
+    window.addEventListener('hashchange', function () {
+      var h = location.hash.slice(1);
+      setTab(h === 'publications' ? 'publications' : 'about', false);
+    });
+
+    if (location.hash === '#publications') {
+      setTab('publications', false);
+    }
+
+    // Abstract toggles
+    document.querySelectorAll('.abstract-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var abs = btn.closest('.pub-card').querySelector('.pub-abstract');
+        if (abs) abs.classList.toggle('open');
+      });
+    });
+
+    // Theme toggle
+    var themeBtn = document.getElementById('theme-toggle');
+    var sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+    var moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    function syncThemeIcon() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      themeBtn.innerHTML = isDark ? sunIcon : moonIcon;
+    }
+
+    syncThemeIcon();
+
+    themeBtn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncThemeIcon();
+    });
+  </script>
+</body>
+</html>
