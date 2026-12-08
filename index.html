@@ -381,6 +381,65 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 4px;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pub-thumb:hover {
+      transform: scale(1.02);
+      border-color: var(--accent);
+    }
+
+    /* Image Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      cursor: default;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: none;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close:hover {
+      background-color: rgba(255, 255, 255, 0.28);
     }
 
     .pub-venue {
@@ -574,7 +633,7 @@
 
       <section class="bio">
         <p>
-          I am a PhD student in Computer Application Technology at the <strong>University of Chinese Academy of Sciences (UCAS)</strong> and was previously a Research Intern in the <strong>System Group at Microsoft Research Asia</strong>. My research focuses on <strong>Agentic AI</strong>, <strong>Recursive Self-Improvement (RSI / agent optimization)</strong>, and <strong>AI for Science (AI4S)</strong> (especially in medicine and bioinformatics).
+          I am a CS PhD student at the <strong>University of Chinese Academy of Sciences (UCAS)</strong> (supervised by Lun Hu) and was previously a Research Intern at <strong>Microsoft Research Asia (MSRA)</strong> (mentored by Jiahang Xu). My research focuses on <strong>LLMs</strong> and <strong>Agentic AI</strong> (including agent optimization and recursive self-improvement), as well as <strong>AI for Science (AI4S)</strong> (especially in medicine and bioinformatics).
         </p>
         <p>
           I speak Mandarin (native), English, and some Japanese (JLPT N2). Outside of research, I love music—especially classical music and J-pop—and often spend my free time playing the piano and singing.
@@ -585,16 +644,24 @@
         <h2>News</h2>
         <ul class="news-list">
           <li class="news-item">
-            <span class="news-date">Nov 2026</span>
-            <span>Our paper <strong>CCL-CGI</strong> (<em>Leveraging Cellular Heterogeneity with Contextualized Contrastive Learning for Cancer Gene Identification by Single-cell Sequencing</em>) has been accepted in principle by <em>Nature Communications</em>!</span>
+            <span class="news-date">Dec 2026</span>
+            <span>Our paper <strong>CCL-CGI</strong> (<em>Leveraging Cellular Heterogeneity with Contextualized Contrastive Learning for Cancer Gene Identification by Single-cell Sequencing</em>) has been accepted by <em>Nature Communications</em>!</span>
           </li>
           <li class="news-item">
             <span class="news-date">Oct 2026</span>
-            <span>New preprints on Agentic AI &amp; Recursive Self-Improvement are available on arXiv: <a href="https://arxiv.org/abs/2607.07702" target="_blank" rel="noopener">TracePrism</a>, <a href="https://arxiv.org/abs/2608.11350" target="_blank" rel="noopener">SHAPER</a>, and <a href="https://arxiv.org/abs/2610.20474" target="_blank" rel="noopener">AdaRSI</a>.</span>
+            <span>New preprint <a href="https://arxiv.org/abs/2610.20474" target="_blank" rel="noopener">AdaRSI: On-Demand Recursive Self-Improvement for Embodied Agents</a> is available on arXiv.</span>
           </li>
           <li class="news-item">
-            <span class="news-date">Dec 2025</span>
-            <span>Our paper <em>Improving Cancer Gene Identification via Mixture-of-Experts-Based Graph Representation Learning</em> was published at <strong>IEEE BIBM 2025</strong> (<a href="https://ieeexplore.ieee.org/abstract/document/11356909/" target="_blank" rel="noopener">Paper</a>).</span>
+            <span class="news-date">Aug 2026</span>
+            <span>New preprint <a href="https://arxiv.org/abs/2608.11350" target="_blank" rel="noopener">Self-evolving embodied agents via skill-harness evolution</a> is available on arXiv.</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">Jul 2026</span>
+            <span>New preprint <a href="https://arxiv.org/abs/2607.07702" target="_blank" rel="noopener">From Noisy Traces to Root Causes: Structural Trajectory Analysis and Causal Extraction for Agent Optimization</a> (TracePrism) is available on arXiv.</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">Oct 2025</span>
+            <span>Our paper <em>Improving Cancer Gene Identification via Mixture-of-Experts-Based Graph Representation Learning</em> was accepted at <strong>IEEE BIBM 2025</strong> (<a href="https://ieeexplore.ieee.org/abstract/document/11356909/" target="_blank" rel="noopener">Paper</a>).</span>
           </li>
           <li class="news-item">
             <span class="news-date">Sep 2025</span>
@@ -612,7 +679,7 @@
           <article class="pub-card">
             <img class="pub-thumb" src="assets/img/publication_preview/ccl-cgi.png" alt="CCL-CGI" loading="lazy" />
             <div>
-              <span class="pub-venue">Nature Communications · Accepted in principle</span>
+              <span class="pub-venue">Nature Communications · Accepted</span>
               <h3 class="pub-title">Leveraging Cellular Heterogeneity with Contextualized Contrastive Learning for Cancer Gene Identification by Single-cell Sequencing</h3>
               <p class="pub-authors"><strong>Ying Chang</strong><sup>†</sup>, Xiaorui Su<sup>†</sup>, Yue Yang, Guodong Li, Ziwen Cui, Dongxu Li, Hengchuang Yin, Pengwei Hu, Lun Hu<sup>*</sup></p>
               <div class="pub-actions">
@@ -647,6 +714,31 @@
               </div>
             </div>
           </article>
+
+          <article class="pub-card">
+            <img class="pub-thumb" src="assets/img/publication_preview/cgi-moe.png" alt="CGI-MoE" loading="lazy" />
+            <div>
+              <span class="pub-venue">IEEE BIBM 2025 · Regular Paper</span>
+              <h3 class="pub-title">Improving Cancer Gene Identification via Mixture-of-Experts-Based Graph Representation Learning</h3>
+              <p class="pub-authors"><strong>Ying Chang</strong>, Yue Yang, Dongxu Li, Ziwen Cui, Hengchuang Yin, Pengwei Hu, Lun Hu</p>
+              <div class="pub-actions">
+                <a class="pub-btn" href="https://ieeexplore.ieee.org/abstract/document/11356909/" target="_blank" rel="noopener">Paper</a>
+                <a class="pub-btn" href="https://github.com/moomight/CGI-MoE" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <img class="pub-thumb" src="assets/img/publication_preview/adarsi.png" alt="AdaRSI" loading="lazy" />
+            <div>
+              <span class="pub-venue">arXiv 2026</span>
+              <h3 class="pub-title">AdaRSI: On-Demand Recursive Self-Improvement for Embodied Agents</h3>
+              <p class="pub-authors">Peidong Wang, <strong>Ying Chang</strong>, Zhiming Ma, Xiaocui Yang, Shi Feng, Daqi Liu, Yuzhe Yang, Xu Cao, Chuang Wang, Jian Su, Daling Wang</p>
+              <div class="pub-actions">
+                <a class="pub-btn" href="https://arxiv.org/abs/2610.20474" target="_blank" rel="noopener">arXiv</a>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -654,7 +746,7 @@
         <h2>Internship</h2>
         <div class="exp-header">
           <span class="exp-title">Microsoft Research Asia (MSRA)</span>
-          <span class="exp-meta">Research Intern, System Group (Shanghai) · Sep 2025 – Aug 2026</span>
+          <span class="exp-meta">Research Intern, System Group (Shanghai) · Sep 2025 – Aug 2026 · Mentored by Jiahang Xu</span>
         </div>
         <ul class="clean-list">
           <li>Focused on <strong>LLM Agent Optimization</strong>, including macro-to-micro bottleneck localization for long-horizon agents (<a href="https://arxiv.org/abs/2607.07702" target="_blank" rel="noopener">TracePrism</a>), hosted-agent optimization, and automated plugin generation for coding agents.</li>
@@ -682,7 +774,7 @@
         <article class="pub-card">
           <img class="pub-thumb" src="assets/img/publication_preview/ccl-cgi.png" alt="CCL-CGI" loading="lazy" />
           <div>
-            <span class="pub-venue">Nature Communications · Accepted in principle</span>
+            <span class="pub-venue">Nature Communications · Accepted</span>
             <h3 class="pub-title">Leveraging Cellular Heterogeneity with Contextualized Contrastive Learning for Cancer Gene Identification by Single-cell Sequencing</h3>
             <p class="pub-authors"><strong>Ying Chang</strong><sup>†</sup>, Xiaorui Su<sup>†</sup>, Yue Yang, Guodong Li, Ziwen Cui, Dongxu Li, Hengchuang Yin, Pengwei Hu, Lun Hu<sup>*</sup></p>
             <div class="pub-actions">
@@ -828,6 +920,36 @@
       try { localStorage.setItem('theme', next); } catch (e) {}
       syncThemeIcon();
     });
+
+    // Image Lightbox
+    var lightbox = document.getElementById('img-lightbox');
+    var lightboxImg = document.getElementById('lightbox-img');
+    var lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.pub-thumb').forEach(function (img) {
+      img.addEventListener('click', function () {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
   </script>
+
+  <div class="lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
 </body>
 </html>
