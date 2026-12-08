@@ -23,6 +23,7 @@
       } catch (e) {}
     })();
   </script>
+  <script data-goatcounter="https://moomight.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
     :root {
       --bg: #ffffff;
@@ -373,6 +374,10 @@
       padding-bottom: 0;
     }
 
+    .pub-card.no-thumb {
+      grid-template-columns: 1fr;
+    }
+
     .pub-thumb {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -633,7 +638,7 @@
 
       <section class="bio">
         <p>
-          I am a CS PhD student at the <strong>University of Chinese Academy of Sciences (UCAS)</strong> (supervised by Lun Hu) and was previously a Research Intern at <strong>Microsoft Research Asia (MSRA)</strong> (mentored by Jiahang Xu). My research focuses on <strong>LLMs</strong> and <strong>Agentic AI</strong> (including agent optimization and recursive self-improvement), as well as <strong>AI for Science (AI4S)</strong> (especially in medicine and bioinformatics).
+          I am a CS PhD student at the <strong>University of Chinese Academy of Sciences (UCAS)</strong> (supervised by Lun Hu) and was previously a Research Intern at <strong>Microsoft Research Asia (MSRA)</strong> (mentored by Jiahang Xu and Xuan Feng). My research focuses on <strong>LLMs</strong> and <strong>Agentic AI</strong> (including agent optimization and recursive self-improvement), as well as <strong>AI for Science (AI4S)</strong> (especially in medicine and bioinformatics).
         </p>
         <p>
           I speak Mandarin (native), English, and some Japanese (JLPT N2). Outside of research, I love music—especially classical music and J-pop—and often spend my free time playing the piano and singing.
@@ -746,7 +751,7 @@
         <h2>Internship</h2>
         <div class="exp-header">
           <span class="exp-title">Microsoft Research Asia (MSRA)</span>
-          <span class="exp-meta">Research Intern, System Group (Shanghai) · Sep 2025 – Aug 2026 · Mentored by Jiahang Xu</span>
+          <span class="exp-meta">Research Intern, System Group (Shanghai) · Sep 2025 – Aug 2026 · Mentored by Jiahang Xu and Xuan Feng</span>
         </div>
         <ul class="clean-list">
           <li>Focused on <strong>LLM Agent Optimization</strong>, including macro-to-micro bottleneck localization for long-horizon agents (<a href="https://arxiv.org/abs/2607.07702" target="_blank" rel="noopener">TracePrism</a>), hosted-agent optimization, and automated plugin generation for coding agents.</li>
@@ -842,6 +847,17 @@
             </div>
           </div>
         </article>
+
+        <article class="pub-card no-thumb">
+          <div>
+            <span class="pub-venue">KDD 2026</span>
+            <h3 class="pub-title">Reinforced Structural Reasoning for Receptive Field Optimization in GNN toward Interpretable Graph Clustering</h3>
+            <p class="pub-authors">Yue Yang, Dongxu Li, Hengchuang Yin, <strong>Ying Chang</strong>, Pengwei Hu, Lun Hu</p>
+            <div class="pub-actions">
+              <a class="pub-btn" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=XiAL7pUAAAAJ&citation_for_view=XiAL7pUAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </main>
@@ -850,6 +866,11 @@
     <span>© 2026 Ying Chang</span>
     <span>Beijing, China</span>
   </footer>
+
+  <div class="lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
 
   <script>
     // Tab switching
@@ -868,7 +889,11 @@
         views[k].classList.toggle('active', k === target);
       });
       if (updateHash) {
-        history.replaceState(null, '', target === 'about' ? '/' : '/#' + target);
+        var nextPath = target === 'about' ? '/' : '/#' + target;
+        history.replaceState(null, '', nextPath);
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: nextPath });
+        }
       }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -946,10 +971,5 @@
       if (e.key === 'Escape') closeLightbox();
     });
   </script>
-
-  <div class="lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
-    <img id="lightbox-img" src="" alt="" />
-  </div>
 </body>
 </html>
